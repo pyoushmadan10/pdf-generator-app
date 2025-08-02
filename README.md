@@ -1,8 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# PDF Generator App
+
+Generate and preview user details as a PDF using Next.js, React, and shadcn. This app allows users to fill out a form, preview their details, and download a PDF file of the entered information.
+
+## Features
+
+- Modern UI built with Next.js App Router, shadcn and TypeScript.
+- Form validation using Zod
+- PDF generation and download using `@react-pdf/renderer`
+- Live preview of user details before PDF download
+- Responsive and accessible design
+
+## Folder Structure
+
+```
+pdf-generator-app/
+├── app/
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── preview/
+│       └── page.tsx
+├── components/
+│   ├── PdfDocument.tsx
+│   └── ui/
+│       ├── button.tsx
+│       ├── form.tsx
+│       ├── input.tsx
+│       ├── label.tsx
+│       └── textarea.tsx
+├── lib/
+│   ├── store.ts
+│   ├── types.ts
+│   └── utils.ts
+├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── components.json
+├── eslint.config.mjs
+├── next-env.d.ts
+├── next.config.ts
+├── package.json
+├── postcss.config.mjs
+├── README.md
+├── tsconfig.json
+```
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org/) (App Router)
+- [React](https://react.dev/)
+- [shadcn](https://ui.shadcn.com/) (UI components)
+- [Zod](https://zod.dev/) (form validation)
+- [@react-pdf/renderer](https://react-pdf.org/) (PDF generation)
+- [Lucide React](https://lucide.dev/) (icons)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+# or
+bun install
+```
+
+### 2. Run the development server
 
 ```bash
 npm run dev
@@ -14,23 +85,30 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Fill out the form on the home page (`/`).
+2. Click **View PDF** to preview your details.
+3. On the preview page, click **Download PDF** to save your details as a PDF file.
 
-## Learn More
+### 4. Customization
 
-To learn more about Next.js, take a look at the following resources:
+- Edit form fields in `app/page.tsx` and validation in `lib/types.ts`.
+- Update PDF layout in `components/PdfDocument.tsx` or directly in the preview/download logic.
+- Change UI styles in `globals.css` and shadcn component files.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Validation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- All required fields are validated using Zod.
+- Email format is strictly enforced.
+- Error messages are shown for missing or invalid fields.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy easily on [Vercel](https://vercel.com/) or any platform supporting Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+This project is MIT licensed.
